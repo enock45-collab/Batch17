@@ -4,6 +4,7 @@ Test suite for model training module.
 
 import pytest
 import numpy as np
+import mlflow
 from src.models.train import ModelTrainer
 
 
@@ -39,6 +40,9 @@ def test_invalid_model_type():
 
 def test_model_training(sample_train_data):
     """Test model training functionality."""
+    # Ensure no active run before starting
+    mlflow.end_run()
+    
     X_train, y_train = sample_train_data
     trainer = ModelTrainer(model_type="random_forest")
 
@@ -51,3 +55,6 @@ def test_model_training(sample_train_data):
     # Check that model can make predictions
     predictions = model.predict(X_train)
     assert len(predictions) == len(y_train)
+    
+    # Clean up
+    mlflow.end_run()

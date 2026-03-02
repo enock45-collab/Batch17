@@ -92,6 +92,7 @@ models/*
 # MLflow
 mlruns/
 mlartifacts/
+mlflow.db
 
 # DVC
 .dvc/
