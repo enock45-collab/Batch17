@@ -4,6 +4,7 @@ Utility functions for Batch17 MLOps project.
 
 import logging
 import os
+import json
 from datetime import datetime
 
 logging.basicConfig(level=logging.INFO)
@@ -75,8 +76,6 @@ def save_config(config, filepath):
         config: Configuration dictionary
         filepath: Path to save the configuration
     """
-    import json
-
     with open(filepath, "w") as f:
         json.dump(config, f, indent=4)
     logger.info(f"Configuration saved to {filepath}")
@@ -92,8 +91,6 @@ def load_config(filepath):
     Returns:
         Configuration dictionary
     """
-    import json
-
     with open(filepath, "r") as f:
         config = json.load(f)
     logger.info(f"Configuration loaded from {filepath}")

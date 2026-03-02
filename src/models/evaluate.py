@@ -54,9 +54,17 @@ class ModelEvaluator:
             "f1_score": f1_score(y_test, y_pred, average="weighted"),
         }
 
-        # Log metrics to MLflow
+        # Log metrics to MLflow if there's an active run
+        try:
+            active_run = mlflow.active_run()
+            if active_run is not None:
+                for metric_name, metric_value in metrics.items():
+                    mlflow.log_metric(metric_name, metric_value)
+        except Exception as e:
+            logger.debug(f"Could not log metrics to MLflow: {e}")
+
+        # Log metrics to console
         for metric_name, metric_value in metrics.items():
-            mlflow.log_metric(metric_name, metric_value)
             logger.info(f"{metric_name}: {metric_value:.4f}")
 
         # Print classification report
